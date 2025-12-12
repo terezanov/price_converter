@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Конвертер цен</title>
+		<style>
+			* {
+				font-family: arial, monospace;
+				box-sizing: border-box;
+			}
+			body {
+				margin: 0;
+				display: flex;
+				place-items: center;
+				justify-content: center;
+				min-width: 320px;
+				min-height: 100vh;
+			}
+			#app {
+				max-width: 1280px;
+				margin: 0 auto;
+				padding: 2rem;
+				text-align: center;
+			}
+			.card {
+				display: flex;
+				flex-direction: column;
+				align-items: flex-end;
+				gap: 1rem;
+			}
+			.card__top {
+				font-size: 14px;
+			}
+			#percent {
+				max-width: 34px;
+				padding: 0.2rem;
+				text-align: center;
+			}
+			#price {
+				padding: 1rem 0.5rem;
+				font-size: 20px;
+			}
+			#output {
+				padding: 1em;
+				min-height: 70px;
+				font-size: 20px;
+			}
+			.error {
+				color: red;
+			}
+		</style>
+  </head>
+	
+  <body>
+    <div id="app">
+			<div class="card">
+				<div class="card__top">
+					<label>Наценка</label>
+					<input type="text" id="percent" value="31" />
+					<span>%</span>
+				</div>
+				<input type="text" id="price" placeholder="Электронная валюта" />
+			</div>
+			<div id="output"></div>
+		</div>
+	
+    <script type="text/javascript">
+			function calculatePrice(inputElement, outputElement, percentElement) {
+				const validateNumber = (value) => {
+					outputElement.classList.remove('error');
+					if (Number.isNaN(value)) {
+						outputElement.classList.add('error');
+						outputElement.innerHTML = 'Введите число';
+						return false;
+					}
+					return true;
+				}
+			
+				const outputHandler = (event) => {
+					if (!(event.target instanceof HTMLInputElement)) {
+						return;
+					}
+					const percentValue = Number(percentElement.value);
+					const value = Number(event.target.value);
+					if (!validateNumber(value)) return;
+					const output = String(Math.ceil(value + value * (percentValue * 0.01)));
+					outputElement.innerHTML = output + ' ₽';
+				};
+				
+				const percentHandler = (event) => {
+					const percentValue = Number(percentElement.value);
+					const inputValue = Number(inputElement.value);
+					const outputValue = Number(outputElement.innerHTML);
+					if (!validateNumber(percentValue)) return;
+					const output = String(Math.ceil(inputValue + inputValue * (percentValue * 0.01)));
+					outputElement.innerHTML = output + ' ₽';
+				}
+				
+				inputElement.addEventListener('input', outputHandler);
+				percentElement.addEventListener('input', percentHandler);
+			}
+
+			calculatePrice(
+				document.querySelector('#price'),
+				document.querySelector('#output'),
+				document.querySelector('#percent')
+			);
+		</script>
+  </body>
+</html>
